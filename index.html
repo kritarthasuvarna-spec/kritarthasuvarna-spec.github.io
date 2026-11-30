@@ -402,10 +402,12 @@ html.is-loading .loader,.loader.leaving{display:grid}
 </head>
 <body>
 <script>
-/* Always start at the top on load/refresh; section links never write #hash to the URL */
+/* Refresh always starts at the top; a shared #section link opens at that section */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-window.scrollTo(0,0);
+window.__navType=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type||'navigate';
+window.__startHash=window.__navType==='reload'?'':location.hash.slice(1);
+if(location.hash&&!window.__startHash)history.replaceState(null,'',location.pathname+location.search);
+if(location.hash)window.scrollTo(0,0);
 </script>
 
 <script>document.documentElement.classList.add('is-loading');</script>
@@ -621,7 +623,7 @@ window.scrollTo(0,0);
 </section>
 
 <!-- SERVICES -->
-<section class="svc" aria-labelledby="h-svc">
+<section id="services" class="svc" aria-labelledby="h-svc">
   <div class="wrap">
     <div class="g12">
       <div class="intro rv"><span class="label">What I do</span><h2 id="h-svc" class="h2">Idea in, game-ready out</h2><p class="lead muted">Five stages, one person. Hand me a concept and get back an asset that runs.</p></div>
@@ -703,7 +705,7 @@ window.scrollTo(0,0);
 </section>
 
 <!-- DEVLOG -->
-<section class="log" aria-labelledby="h-log">
+<section id="devlog" class="log" aria-labelledby="h-log">
   <div class="wrap">
     <span class="label">Devlog</span>
     <h2 id="h-log" class="h2 rv">On the desk</h2>
@@ -945,13 +947,23 @@ window.scrollTo(0,0);
 })();
 </script>
 <script>
+const setHash=id=>{const u=location.pathname+location.search+(id?'#'+id:'');if(u!==location.pathname+location.search+location.hash)history.replaceState(null,'',u);};
+const goTo=(id,smooth)=>{const t=id&&id!=='top'?document.getElementById(id):null;const b=smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto';
+  t?t.scrollIntoView({behavior:b,block:'start'}):window.scrollTo({top:0,behavior:b});};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;
-  e.preventDefault();const id=a.getAttribute('href').slice(1),t=id&&id!=='top'?document.getElementById(id):null;
-  const b=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  t?t.scrollIntoView({behavior:b,block:'start'}):window.scrollTo({top:0,behavior:b});
+  e.preventDefault();const id=a.getAttribute('href').slice(1);goTo(id,true);setHash(id&&id!=='top'&&document.getElementById(id)?id:'');
 });
-window.addEventListener('pageshow',e=>{if(e.persisted)return;window.scrollTo(0,0);});
+/* keep the URL on the section being viewed, so the address bar is always shareable */
+const shareIds=['about','work','animation','rigging','services','experience','tools','devlog','contact'];
+const hio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)setHash(en.target.id);}),{rootMargin:'-45% 0px -50% 0px'});
+shareIds.forEach(id=>{const el=document.getElementById(id);if(el)hio.observe(el);});
+window.addEventListener('scroll',()=>{if(scrollY<200&&location.hash)setHash('');},{passive:true});
+/* open a shared link at its section once the loader lets the page scroll */
+(function(){const id=window.__startHash;if(!id||!document.getElementById(id))return;const root=document.documentElement;
+  const go=()=>{goTo(id,false);setTimeout(()=>goTo(id,false),400);};
+  if(!root.classList.contains('is-loading'))return go();
+  const mo=new MutationObserver(()=>{if(!root.classList.contains('is-loading')){mo.disconnect();go();}});mo.observe(root,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

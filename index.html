@@ -347,7 +347,9 @@ html.is-loading .loader,.loader.leaving{display:grid}
 .rigsec{padding-block:clamp(90px,11vw,150px) clamp(40px,5vw,70px)}
 .rigsec .txt{grid-column:1/5;min-width:0;align-self:start;position:sticky;top:110px}
 .rigsec .txt .lead{margin:24px 0 28px}
-.rigmedia{grid-column:6/13;display:grid;gap:28px;min-width:0}
+.rigmedia{grid-column:6/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;min-width:0}
+.rigvid.big{grid-column:1/-1}
+@media (max-width:560px){.rigmedia{grid-template-columns:1fr}}
 .rigvid{margin:0;display:grid;gap:10px}
 .rigvid video{width:100%;aspect-ratio:1280/688;background:#1F2C24;display:block}
 .rigvid figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
@@ -558,6 +560,7 @@ if(location.hash)window.scrollTo(0,0);
         </div>
         <div class="minis" role="group" aria-label="Choose an animation">
           <button type="button" class="chap" data-clip="mech" data-title="Mech"><span class="thumb"><img src="anim/clip_mech.jpg" alt="" loading="lazy"><i>0:27</i></span><span>Mech</span></button>
+          <button type="button" class="chap" data-clip="walk" data-title="Lady Longhorn walk cycle"><span class="thumb"><img src="anim/clip_walk.jpg" alt="" loading="lazy"><i>0:06</i></span><span>Lady Longhorn walk cycle</span></button>
           <button type="button" class="chap" data-clip="shark" data-title="Shark gameplay"><span class="thumb"><img src="anim/clip_shark.jpg" alt="" loading="lazy"><i>0:35</i></span><span>Shark gameplay</span></button>
           <button type="button" class="chap" data-clip="character" data-title="Bird Guy animation set"><span class="thumb"><img src="anim/clip_character.jpg" alt="" loading="lazy"><i>1:20</i></span><span>Bird Guy animation set</span></button>
           <button type="button" class="chap" data-clip="cart" data-title="Bicycle cart"><span class="thumb"><img src="anim/clip_cart.jpg" alt="" loading="lazy"><i>0:57</i></span><span>Bicycle cart</span></button>
@@ -615,7 +618,8 @@ if(location.hash)window.scrollTo(0,0);
         <a class="btn" href="#contact">Talk rigs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
       <div class="rigmedia rv">
-        <figure class="rigvid big"><video controls muted playsinline preload="none" poster="rig/character-rig.jpg" src="rig/character-rig.mp4" aria-label="Character rig demo in Blender"></video><figcaption><b>Character rig</b><span>Full body controls and deformation test &middot; 1:56</span></figcaption></figure>
+        <figure class="rigvid big"><video controls muted playsinline preload="none" poster="rig/lady-longhorn-rig.jpg" src="rig/lady-longhorn-rig.mp4" style="aspect-ratio:16/9" aria-label="Lady Longhorn game character rig demo in Blender"></video><figcaption><b>Lady Longhorn rig</b><span>Auto-Rig Pro &middot; UE5 game rig &middot; Blender</span></figcaption></figure>
+        <figure class="rigvid"><video controls muted playsinline preload="none" poster="rig/character-rig.jpg" src="rig/character-rig.mp4" aria-label="Character rig demo in Blender"></video><figcaption><b>Character rig</b><span>Full body controls and deformation test &middot; 1:56</span></figcaption></figure>
         <figure class="rigvid"><video controls muted playsinline preload="none" poster="rig/tentacle-rig.jpg" src="rig/tentacle-rig.mp4" aria-label="Tentacle rig demo in Blender"></video><figcaption><b>Tentacle rig</b><span>IK chain with curl controls &middot; 0:49</span></figcaption></figure>
       </div>
     </div>
@@ -710,6 +714,7 @@ if(location.hash)window.scrollTo(0,0);
     <span class="label">Devlog</span>
     <h2 id="h-log" class="h2 rv">On the desk</h2>
     <div class="posts">
+      <article class="post rv"><div class="row"><span class="chip">New</span><time datetime="2026-12">Dec 2026</time></div><h3 class="h3">Lady Longhorn rig and walk cycle</h3><p>Studio test: UE5 game rig and walk cycle. Shared with permission.</p></article>
       <article class="post rv"><div class="row"><span class="chip">New</span><time datetime="2026-11">Nov 2026</time></div><h3 class="h3">Stylized bomb</h3><p>Skull-marked bomb with a lit fuse. Added to props.</p></article>
       <article class="post rv"><div class="row"><span class="chip">Update</span><time datetime="2026-11">Nov 2026</time></div><h3 class="h3">Potion bottle renders</h3><p>Painted front and side with matching wireframes.</p></article>
       <article class="post rv"><div class="row"><span class="chip">New</span><time datetime="2026-11">Nov 2026</time></div><h3 class="h3">Three new environments</h3><p>Night gas station, stylized flooded train and Rain at the Rex.</p></article>
